@@ -19,6 +19,9 @@ def main() -> None:
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read back and verify: the file must hold exactly what we wrote.
+    with open(os.path.join(out_dir, "entry.txt"), encoding="utf-8") as f:
+        assert f.read() == LINE, "entry.txt mismatch after write"
 
 
 if __name__ == "__main__":
